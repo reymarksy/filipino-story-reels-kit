@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filipino Story Reels Kit</title>
+<meta name="claude:search" content="A beginner guide for making 3 to 4 minute animated Tagalog story reels with Claude Code from one prompt. A short animated tutorial video shows the setup and how a reel gets made, then the page walks through setup, the one prompt, recording the voice and getting the finished video, and includes a searchable bank of 58 Filipino story ideas with twists. Looks like a black and pale white film strip set in Poppins, with copy buttons for every prompt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a friendly how-to for Filipino creators, warm and clear
+   IDEA a film strip / production slate: four frames are the four steps, each reel idea a slate
+   PICTURE a full-width film strip of four 9:16 phone frames: pick a story, script, your voice, finished reel
+   COLOUR black #0b0b0b and pale white #f3f1ea only, with warm greys between
+   TYPE Poppins (the same font the reel captions use) for display and text
+   LAYOUT title + copy buttons across the top of the blue band, film strip full width under it; steps, rules, story bank below; phone stacks 2x2 frames */
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ea,#0b0b0b);--ink:light-dark(#0b0b0b,#f3f1ea);--mute:light-dark(#5c5a55,#a9a7a0);--line:light-dark(#d9d6cc,#2a2a2a);--panel:light-dark(#e9e6dc,#141414);--blue:#0b0b0b;--sun:#f3f1ea;--red:var(--ink);--blueink:var(--ink)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.2vw,36px);font-weight:700;margin-bottom:12px}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 12px}
+a{color:var(--blueink)}
+.hero{background:#0b0b0b;color:#f3f1ea;border-bottom:1px solid #2a2a2a}
+.hero .top{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content:space-between;margin-bottom:28px}
+.hero .lead{font-size:18px;max-width:40em;margin-top:12px;color:#cfccc3}
+.hero .lead b{color:var(--sun)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:600 15px Poppins,system-ui,sans-serif;min-height:44px;padding:10px 18px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.btn.sun{background:var(--sun);border-color:var(--sun);color:#0b0b0b}
+.btn:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--mute);outline-offset:2px}
+.btn.small{min-height:36px;padding:6px 14px;font-size:13px;border-width:1.5px}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2vw,24px);background:#161616;border-radius:18px;padding:30px clamp(10px,2vw,24px);position:relative}
+.strip::before,.strip::after{content:"";position:absolute;left:14px;right:14px;height:10px;background:repeating-linear-gradient(90deg,#fff3 0 14px,transparent 14px 30px);border-radius:3px}
+.strip::before{top:10px}.strip::after{bottom:10px}
+.frame{display:flex;flex-direction:column;gap:10px}
+.frame .ph{aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#1d1d1d;border:2px solid #ffffff22}
+.frame svg{width:100%;height:100%;display:block}
+.frame .cap{font-size:14px;color:#cfccc3;line-height:1.35}
+.frame .cap b{display:block;color:#f3f1ea;font-size:16px}
+.frame .who{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--sun);color:#0b0b0b;margin-bottom:4px}
+.frame .who.you{background:transparent;color:#f3f1ea;box-shadow:inset 0 0 0 1.5px #f3f1ea}
+.nav{display:flex;gap:6px 18px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);font-weight:600;font-size:15px}
+.nav a{flex:none;text-decoration:none;color:var(--ink);padding:8px 0}
+.nav a:hover{color:var(--blueink)}
+.nav{position:relative}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px}
+.steps{display:grid;gap:22px}
+ol.sub{margin:10px 0 14px;padding-left:1.5em;display:grid;gap:12px}
+ol.sub li{padding-left:4px}
+ol.sub li::marker{font-weight:800}
+.step{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.num{width:56px;height:56px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:800;font-size:24px;display:grid;place-items:center}
+.step p:last-child{margin-bottom:0}
+.code{position:relative;margin:12px 0}
+code,kbd,samp{font-family:Poppins,system-ui,Arial,sans-serif;font-weight:600}
+pre{overflow-x:auto;background:#0b0b0b;color:#f3f1ea;border:1px solid #2a2a2a;border-radius:12px;padding:16px;font:14px/1.6 Poppins,system-ui,Arial,sans-serif;margin:0;white-space:pre}
+.code .btn{position:absolute;top:8px;right:8px;background:#ffffff14;color:#f3f1ea;border-color:#ffffff55}
+.tip{border-left:4px solid var(--ink);padding:8px 14px;background:color-mix(in srgb,var(--ink) 6%,transparent);border-radius:0 10px 10px 0;margin:12px 0 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--mute);font-size:14px}
+.scroll{overflow-x:auto}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px}
+.rule{padding:18px;border-radius:14px;border:1px solid var(--line)}
+.rule h3{margin-bottom:6px}
+.rule p{margin:0;color:var(--mute);font-size:15px}
+.rule.no{border:2px solid var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.rule.no h3{color:var(--red)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 22px}
+.tools input{font:16px Poppins,system-ui,sans-serif;min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);flex:1 1 16em;max-width:28em}
+.chip{font:600 14px Poppins,system-ui,sans-serif;min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(17em,1fr));gap:16px;margin-bottom:34px}
+.card{border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.card .id{font-weight:800;color:var(--red);font-size:14px}
+.card .theme{font-size:13px;color:var(--mute)}
+.card p{margin:0;font-size:15px}
+.card .tw b{color:var(--blueink)}
+.card .ar{font-style:italic;color:var(--mute)}
+.card .btn{align-self:flex-start;margin-top:auto}
+.tone{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;margin:2px 4px 2px 0;white-space:nowrap}
+.t-sad{background:var(--ink);color:var(--bg)}.t-funny{box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink)}.t-lesson{background:color-mix(in srgb,var(--ink) 12%,transparent);color:var(--ink)}.t-warm{background:color-mix(in srgb,var(--ink) 24%,transparent);color:var(--ink)}
+.cat{margin:26px 0 8px;font-size:20px}
+td.n{font-weight:700;color:var(--red);white-space:nowrap;text-align:right}
+td.go{white-space:nowrap}
+.empty{color:var(--mute);padding:14px 0}
+details{border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:14px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+.foot{background:#0b0b0b;color:#cfccc3;border-top:1px solid #2a2a2a;font-size:14px}
+.foot a{color:#f3f1ea}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px 40px}
+.fbrand{font-weight:700;font-size:20px;color:#f3f1ea;margin-bottom:6px}
+.fh{font-weight:600;color:#f3f1ea;margin-bottom:8px}
+.foot p{margin:0;line-height:1.6}
+.flinks{display:flex;flex-direction:column;gap:2px}
+.flinks a,.fbot a{text-decoration:none;min-height:28px;display:inline-flex;align-items:center}
+.flinks a:hover,.fbot a:hover{text-decoration:underline}
+.fbot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:32px;padding-top:18px;border-top:1px solid #2a2a2a}
+.fbot b{color:#f3f1ea}
+.vid{max-width:1240px;margin:0 auto}
+.vid video{display:block;width:100%;aspect-ratio:16/9;border-radius:18px;background:#000;border:1px solid var(--line)}
+.vid .meta{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;justify-content:space-between;margin-bottom:16px}
+.vid .meta p{margin:0;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.strip{grid-template-columns:repeat(2,minmax(0,1fr));padding-block:28px}.step{grid-template-columns:minmax(0,1fr)}.num{width:44px;height:44px;font-size:20px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute);font-weight:600}.stack td:empty{display:none}}
+</style>
+<style>
+.langbar{display:flex;justify-content:flex-end;margin-bottom:18px}
+.lang{display:inline-flex;border:2px solid #ffffff88;border-radius:999px;padding:3px;gap:3px}
+.lang button{font:600 14px Poppins,system-ui,sans-serif;min-height:38px;padding:6px 16px;border:0;border-radius:999px;background:transparent;color:#f3f1ea;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--sun);color:#0b0b0b}
+.lang button:focus-visible{outline:3px solid var(--mute);outline-offset:2px}
+.nav .lang{margin-left:auto;flex:none;border-color:var(--line)}
+.nav>a:first-of-type{margin-left:auto}
+@media(min-width:1200px){.nav{justify-content:center}.nav>a:first-of-type{margin-left:0}.nav .lang{position:absolute;right:max(5vw,16px);top:50%;transform:translateY(-50%)}}
+.nav .lang button{color:var(--ink);min-height:34px;padding:4px 12px;font-size:13px}
+.nav .lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero" id="top">
+ <div class="wrap">
+  <div class="langbar"><div class="lang" role="group" aria-label="Language / Wika"><button data-lang="en" aria-pressed="false">English</button><button data-lang="tl" aria-pressed="true">Tagalog</button></div></div>
+  <div class="top">
+   <div>
+    <h1>Filipino Story Reels Kit</h1>
+    <p class="lead" data-t="lead">Make a 3–4 minute animated <b>Tagalog story reel</b> with Claude from one prompt. You pick a story and record the voice. Claude writes the script, animates the 3D characters and adds captions, sound effects and music.</p>
+   </div>
+   <div class="btns">
+    <button class="btn sun" data-copy="kit" data-t="bKit">Copy the REEL-KIT.md file</button>
+    <button class="btn" data-copy="oneprompt" data-t="bOne">Copy the one prompt</button>
+   </div>
+  </div>
+
+  <div class="strip" aria-label="The four steps as film frames">
+   <div class="frame">
+    <div class="ph"><svg viewBox="0 0 90 160" aria-hidden="true">
+     <rect width="90" height="160" fill="#1d1d1d"/>
+     <g fill="#f3f1ea"><rect x="12" y="22" width="66" height="22" rx="5" opacity=".95"/><rect x="12" y="50" width="66" height="22" rx="5" opacity=".55"/><rect x="12" y="78" width="66" height="22" rx="5" opacity=".55"/><rect x="12" y="106" width="66" height="22" rx="5" opacity=".55"/></g>
+     <g font-family="Poppins,Arial" font-weight="700" font-size="7"><text x="18" y="36" fill="#0b0b0b">#N3</text><text x="18" y="64" fill="#1d1d1d">#1</text><text x="18" y="92" fill="#1d1d1d">#25</text><text x="18" y="120" fill="#1d1d1d">#48</text></g>
+     <g fill="#1d1d1d" opacity=".5"><rect x="36" y="31" width="34" height="4" rx="2"/><rect x="36" y="59" width="30" height="4" rx="2"/><rect x="36" y="87" width="34" height="4" rx="2"/><rect x="36" y="115" width="26" height="4" rx="2"/></g>
+     <circle cx="70" cy="33" r="5" fill="#0b0b0b"/><path d="M67.5 33l2 2 3.5-4" stroke="#f3f1ea" stroke-width="1.4" fill="none"/>
+    </svg></div>
+    <div class="cap" data-t="f1"><span class="who you">You</span><b>1. Pick a story</b>From the 58 ideas below, or your own</div>
+   </div>
+   <div class="frame">
+    <div class="ph"><svg viewBox="0 0 90 160" aria-hidden="true">
+     <rect width="90" height="160" fill="#1d1d1d"/>
+     <rect x="10" y="16" width="70" height="128" rx="6" fill="#f3f1ea"/>
+     <rect x="16" y="24" width="38" height="6" rx="3" fill="#0b0b0b"/>
+     <g fill="#c8c5bc"><rect x="16" y="38" width="58" height="3.5" rx="1.7"/><rect x="16" y="45" width="52" height="3.5" rx="1.7"/><rect x="16" y="52" width="56" height="3.5" rx="1.7"/></g>
+     <rect x="16" y="64" width="30" height="5" rx="2.5" fill="#0b0b0b"/>
+     <g fill="#c8c5bc"><rect x="16" y="75" width="58" height="3.5" rx="1.7"/><rect x="16" y="82" width="46" height="3.5" rx="1.7"/><rect x="16" y="89" width="54" height="3.5" rx="1.7"/><rect x="16" y="96" width="40" height="3.5" rx="1.7"/></g>
+     <rect x="16" y="108" width="34" height="5" rx="2.5" fill="#8a877f"/>
+     <g fill="#c8c5bc"><rect x="16" y="119" width="58" height="3.5" rx="1.7"/><rect x="16" y="126" width="48" height="3.5" rx="1.7"/></g>
+    </svg></div>
+    <div class="cap" data-t="f2"><span class="who">Claude</span><b>2. Gets the script</b>Director's script, clean voice-over, short story</div>
+   </div>
+   <div class="frame">
+    <div class="ph"><svg viewBox="0 0 90 160" aria-hidden="true">
+     <rect width="90" height="160" fill="#1d1d1d"/>
+     <rect x="35" y="34" width="20" height="38" rx="10" fill="#f3f1ea"/>
+     <g stroke="#1d1d1d" stroke-width="1" opacity=".35"><line x1="38" y1="44" x2="52" y2="44"/><line x1="38" y1="50" x2="52" y2="50"/><line x1="38" y1="56" x2="52" y2="56"/></g>
+     <path d="M29 60q0 18 16 18t16-18" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+     <rect x="43.5" y="78" width="3" height="12" fill="#f3f1ea"/><rect x="35" y="89" width="20" height="3.5" rx="1.7" fill="#f3f1ea"/>
+     <g fill="#f3f1ea">
+      <rect x="12" y="116" width="3" height="8" rx="1.5"/><rect x="18" y="110" width="3" height="20" rx="1.5"/><rect x="24" y="113" width="3" height="14" rx="1.5"/><rect x="30" y="106" width="3" height="28" rx="1.5"/><rect x="36" y="112" width="3" height="16" rx="1.5"/><rect x="42" y="104" width="3" height="32" rx="1.5"/><rect x="48" y="110" width="3" height="20" rx="1.5"/><rect x="54" y="115" width="3" height="10" rx="1.5"/><rect x="60" y="108" width="3" height="24" rx="1.5"/><rect x="66" y="113" width="3" height="14" rx="1.5"/><rect x="72" y="117" width="3" height="6" rx="1.5"/>
+     </g>
+    </svg></div>
+    <div class="cap" data-t="f3"><span class="who you">You</span><b>3. Record the voice</b>ElevenLabs or your own phone, then send vo.mp3</div>
+   </div>
+   <div class="frame">
+    <div class="ph"><svg viewBox="0 0 90 160" aria-hidden="true">
+     <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2a2a"/><stop offset="1" stop-color="#8a877f"/></linearGradient></defs>
+     <rect width="90" height="160" fill="url(#sky)"/>
+     <rect y="104" width="90" height="56" fill="#3a3936"/><rect y="104" width="90" height="4" fill="#4a4945"/>
+     <rect x="58" y="30" width="2" height="18" fill="#1d1d1d"/>
+     <g transform="translate(59 56)"><polygon points="0,-10 3,-3 10,-3 4,2 6,9 0,5 -6,9 -4,2 -10,-3 -3,-3" fill="#f3f1ea"/><circle r="3" fill="#0b0b0b"/></g>
+     <g><ellipse cx="30" cy="106" rx="11" ry="2.5" fill="#00000033"/><path d="M21 104q0-26 9-26t9 26z" fill="#0b0b0b"/><circle cx="30" cy="70" r="9" fill="#f3f1ea"/><circle cx="27" cy="69" r="1.1" fill="#0b0b0b"/><circle cx="33" cy="69" r="1.1" fill="#0b0b0b"/></g>
+     <g><ellipse cx="56" cy="106" rx="9" ry="2.2" fill="#00000033"/><path d="M49 104q0-20 7-20t7 20z" fill="#4a4945"/><circle cx="56" cy="78" r="7.5" fill="#f3f1ea"/><circle cx="53.6" cy="77" r="1" fill="#0b0b0b"/><circle cx="58.4" cy="77" r="1" fill="#0b0b0b"/></g>
+     <rect x="14" y="124" width="62" height="14" rx="4" fill="#00000066"/>
+     <text x="45" y="134" text-anchor="middle" font-family="Poppins,Arial" font-weight="700" font-size="7.5" fill="#f3f1ea">Kumain ka <tspan fill="#f3f1ea">na ba?</tspan></text>
+    </svg></div>
+    <div class="cap" data-t="f4"><span class="who">Claude</span><b>4. Gets the reel</b>Video, thumbnail and a caption for your post</div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<nav class="nav scroll" aria-label="Sections">
+ <a href="#video" data-t="n0">Tutorial video</a><a href="#need" data-t="n1">What you need</a><a href="#steps" data-t="n2">Steps</a><a href="#rules" data-t="n3">What's built in</a><a href="#fixes" data-t="n4">Quick fixes</a><a href="#stories" data-t="n5">Story bank</a><a href="#credits" data-t="n6">Credits</a>
+ <div class="lang" role="group" aria-label="Language / Wika"><button data-lang="en" aria-pressed="false">EN</button><button data-lang="tl" aria-pressed="true">TL</button></div>
+</nav>
+
+<main>
+<section class="band" id="video">
+ <div class="vid">
+  <div class="meta"><h2 data-t="vidH" style="margin:0">Watch the tutorial</h2><p data-t="vidP">1 min 32 s: the one-time setup, then how a reel gets made</p></div>
+  <video id="tut" controls playsinline preload="metadata" poster="poster-tl.jpg" data-lang="tl"><source src="tutorial-tl.mp4" type="video/mp4"></video>
+ </div>
+</section>
+<section class="band" id="need">
+ <div class="wrap cols">
+  <div>
+   <h2 data-t="needH">What you need (one time)</h2>
+   <p data-t="needP">No video editing skills. Claude does the animation, captions and audio on your own computer.</p>
+   <p class="tip" data-t="needTip">An average laptop takes a few hours to render one reel. Leave it plugged in. A gaming GPU makes it faster but is not required.</p>
+  </div>
+  <div class="scroll">
+   <table class="stack">
+    <thead><tr><th data-t="thNeed">You need</th><th data-t="thWhy">Why</th></tr></thead>
+    <tbody>
+     <tr><td data-t="r1a"><b>A computer</b> (Windows, Mac or Linux) with ~10 GB free</td><td data-t="r1b">The video is rendered on your machine</td></tr>
+     <tr><td data-t="r2a"><b>Claude Code</b> + a paid Claude plan</td><td data-t="r2b">Claude does all the work. <a href="https://claude.com/claude-code">claude.com/claude-code</a></td></tr>
+     <tr><td data-t="r3a"><b>A narrator voice</b></td><td data-t="r3b"><a href="https://elevenlabs.io">ElevenLabs</a> (choose a voice that speaks Tagalog) or your own voice on your phone</td></tr>
+     <tr><td data-t="r4a"><b>Background music</b> (MP3)</td><td data-t="r4b">Use music you have the rights to: YouTube Audio Library, royalty-free sites, or a licensed track. Copyrighted songs can get the reel muted</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="steps" style="background:var(--panel)">
+ <div class="wrap">
+  <h2 data-t="stepsH">Four steps</h2>
+  <div class="steps">
+   <div class="step"><div class="num">1</div><div>
+    <h3 data-t="s1h">Setup, only once (15–30 min)</h3>
+    <ol class="sub">
+     <li data-t="s1a"><b>Install Claude Code.</b> Download it from <a href="https://claude.com/claude-code">claude.com/claude-code</a> and sign in. You need a paid Claude plan (Pro or Max).</li>
+     <li data-t="s1b"><b>Make a folder.</b> Create a new, empty folder, for example <code>my-reels</code> on your Desktop. Open that folder in Claude Code (in the desktop app, pick the folder when you start a new session).</li>
+     <li data-t="s1c"><b>Add the kit file.</b> At the top of this page, click <b>Copy the REEL-KIT.md file</b>. Open Notepad (on Mac: TextEdit in plain-text mode), paste, and choose Save As. Name it <code>REEL-KIT.md</code> and save it inside <code>my-reels</code>. In Notepad, set "Save as type" to <b>All files</b>, or it becomes <code>REEL-KIT.md.txt</code>.</li>
+     <li data-t="s1d"><b>Send the setup prompt.</b> Click <b>Copy</b> on the box below, paste it into Claude Code and press Enter. Claude installs everything for you. When it asks "Allow?", read what it wants to do and allow it.</li>
+    </ol>
+    <div class="code"><button class="btn small" data-copy="setup" data-t="copy">Copy</button><pre id="setup" data-t="setupPre">Set up this computer for making animated story reels.
+
+1. Install Node.js 18+, Python 3.9+, ffmpeg, Git and Google Chrome if they are missing.
+2. Install these Claude skills and their dependencies:
+   - https://github.com/thuann-vn/claude-3d-animated-shorts
+     into ~/.claude/skills/claude-3d-animated-shorts, then run scripts/fetch-assets.sh
+     and npm install inside engine/
+   - https://github.com/artemnovitckii/claude-animation-skills (run its install.sh)
+   - The Remotion skills: npx skills add remotion-dev/skills
+3. Check that everything works by rendering a short test clip.
+Explain each step simply and tell me when it's done.</pre></div>
+    <ol class="sub" start="5">
+     <li data-t="s1e"><b>Restart Claude Code.</b> When Claude says it's done, close and reopen Claude Code in the same folder. Type <code>/</code>: if you see <code>/claude-3d-animated-shorts</code> in the list, you're ready for Step 2.</li>
+    </ol>
+   </div></div>
+   <div class="step"><div class="num">2</div><div>
+    <h3 data-t="s2h">Send the one prompt</h3>
+    <p data-t="s2p">Go to the <a href="#stories">story bank</a> and click <b>Copy prompt</b> on any story: the prompt below comes with that story already filled in. Paste it into Claude Code and press Enter. Or copy this one and change the story number:</p>
+    <div class="code"><button class="btn small" data-copy="oneprompt" data-t="copy2">Copy</button><pre id="oneprompt" data-t="onePre">Read REEL-KIT.md in this folder and follow it exactly.
+
+STORY: #N3
+MUSIC: music/bg.mp3
+OUTRO TAGLINE:</pre></div>
+    <p data-t="s2p2">Claude writes <code>script.md</code> with three parts and then waits for your voice file.</p>
+   </div></div>
+   <div class="step"><div class="num">3</div><div>
+    <h3 data-t="s3h">Record the voice</h3>
+    <p data-t="s3p">Open <code>script.md</code> and copy the part called <b>Clean VO</b>. Paste it into ElevenLabs, or read it slowly and with feeling into your phone in a quiet room. Save it as an MP3, drag it into the chat and say <b>"Here's the VO."</b></p>
+   </div></div>
+   <div class="step"><div class="num">4</div><div>
+    <h3 data-t="s4h">Wait, watch, post</h3>
+    <p data-t="s4p">Claude builds the 3D scenes, checks every shot, renders and mixes the audio. You get the video, a thumbnail and a one-sentence caption post. For the next reel, just send <code>Kit: story #7</code>.</p>
+   </div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="rules">
+ <div class="wrap">
+  <h2 data-t="rulesH">What's built into the kit</h2>
+  <p style="color:var(--mute);max-width:46em" data-t="rulesP">These rules are inside REEL-KIT.md, so Claude follows them on every reel without you repeating them.</p>
+  <div class="rules">
+   <div class="rule" data-t="ru1"><h3>Tagalog script, 3–4 min</h3><p>Director's script, a clean voice-over and the short story in one file. Every story ends with a twist, a lesson and an outro tagline.</p></div>
+   <div class="rule" data-t="ru2"><h3>3D cartoon look</h3><p>The <code>/claude-3d-animated-shorts</code> style in three.js, assembled in Remotion. Vertical 1080×1920.</p></div>
+   <div class="rule" data-t="ru3"><h3>Smooth, no glitches</h3><p>Eased camera moves only: no shaking, lag or popping. Every shot is checked on a contact sheet first.</p></div>
+   <div class="rule" data-t="ru4"><h3>Readable captions</h3><p>Poppins or Arial, sentence case (never all caps), 1–3 words at a time, timed to your voice.</p></div>
+   <div class="rule" data-t="ru5"><h3>Voice on top</h3><p>Music and sound effects sit about 15 dB under the narration and duck when you speak.</p></div>
+   <div class="rule no" data-t="ru6"><h3>No intro text</h3><p>No title cards, disclaimers or "based on true events". The story starts at the first frame.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="fixes" style="background:var(--panel)">
+ <div class="wrap">
+  <h2 data-t="fixH">Quick fixes</h2>
+  <div class="scroll">
+   <table class="stack">
+    <thead><tr><th data-t="thProb">Problem</th><th data-t="thSend">Send this to Claude</th></tr></thead>
+    <tbody>
+     <tr><td data-t="x1a">Music is too loud</td><td data-t="x1b">"The music is too loud. Lower it under the voice and re-export."</td></tr>
+     <tr><td data-t="x2a">Captions are off-time</td><td data-t="x2b">"The captions are late around 1:20. Re-sync them to the VO."</td></tr>
+     <tr><td data-t="x3a">A shot looks wrong</td><td data-t="x3b">"The shot at 0:45 has a black frame. Check it on a contact sheet and fix it."</td></tr>
+     <tr><td data-t="x4a">I want another look</td><td data-t="x4b">Add <code>STYLE: /low-poly</code> (retro, nostalgic) or <code>STYLE: /roblox-story</code> (blocky, funny) to the prompt</td></tr>
+     <tr><td data-t="x5a">Rendering is slow</td><td data-t="x5b">"Render a low-resolution preview first so I can check it."</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="stories">
+ <div class="wrap">
+  <h2 data-t="sbH">Story bank</h2>
+  <p style="color:var(--mute);max-width:46em" data-t="sbP">58 original story ideas, each with a twist. "Copy prompt" gives you the one prompt with that story already filled in.</p>
+  <div class="tools">
+   <input id="q" type="search" placeholder="Search: lola, OFW, palengke…" aria-label="Search stories">
+   <div class="btns" id="tones"></div>
+  </div>
+  <h3 class="cat" style="margin-top:4px" data-t="featH">Featured, one for each popular theme</h3>
+  <div class="feat" id="feat"></div>
+  <div id="cats"></div>
+  <p class="empty" id="empty" hidden data-t="empty">No story matches. Try another word.</p>
+ </div>
+</section>
+
+<section class="band" id="credits" style="background:var(--panel)">
+ <div class="wrap cols">
+  <div>
+   <h2 data-t="crH">Credits and licenses</h2>
+   <p data-t="crP"><b>claude-3d-animated-shorts</b> by thuann-vn (MIT), based on mromidev/claude-animated-shorts (MIT). <b>claude-animation-skills</b> by Artem Novitckii (MIT). <b>Remotion</b> is free for individuals and small teams; bigger companies need a license (remotion.dev/license).</p>
+  </div>
+  <div>
+   <h2 data-t="fuH">Fair use</h2>
+   <p data-t="fuP">The story ideas are free to use for your own reels. Write your own script instead of copying someone else's video, and use only music and voices you have the right to use.</p>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="band foot"><div class="wrap fgrid">
+ <div><div class="fbrand">Filipino Story Reels Kit</div><p data-t="fTag">One prompt. A full animated Tagalog story reel.</p></div>
+ <div><div class="fh" data-t="fNavH">On this page</div><div class="flinks"><a href="#video" data-t="n0">Tutorial video</a><a href="#need" data-t="n1">What you need</a><a href="#steps" data-t="n2">Steps</a><a href="#rules" data-t="n3">What's built in</a><a href="#fixes" data-t="n4">Quick fixes</a><a href="#stories" data-t="n5">Story bank</a></div></div>
+ <div><div class="fh" data-t="fShareH">Share it</div><p data-t="fShare">Send this page to anyone who wants to make Filipino story reels. Everything they need is here.</p></div>
+</div>
+<div class="wrap fbot"><span><span data-t="foot">Made by <b>Ruki Clips</b> with Claude Code</span> · © 2026</span><a href="#top" data-t="fTop">Back to top ↑</a></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script type="text/plain" id="md-en">
+# 🎬 Filipino Story Reels Kit
+### Make a 3–4 minute animated Tagalog story reel with Claude, from one prompt
+
+You pick a story, Claude writes the script, you record the voice, and Claude animates everything: 3D characters, captions, sound effects and music.
+No video editing skills needed.
+
+---
+
+## 📦 What you get for every reel
+
+- 📝 **A script** in 3 parts: the director's script, a clean voice-over ready to copy, and the short story
+- 🎥 **A vertical video** (9:16, 1080×1920) with 3D cartoon characters, word-by-word captions, sound effects and soft background music
+- 🖼️ **A thumbnail**
+- ✍️ **A caption for your post**: one meaningful, inspiring sentence plus hashtags
+
+---
+
+## ✅ What you need (one time)
+
+| You need | Why | Notes |
+|---|---|---|
+| A computer (Windows, Mac or Linux) | Claude renders the video on your machine | A gaming GPU helps but is not required. An average laptop takes a few hours per reel |
+| **Claude Code** (desktop app or terminal) + a paid Claude plan | Claude does all the work | [claude.com/claude-code](https://claude.com/claude-code) |
+| **A voice for the narration** | The story needs a narrator | Use [ElevenLabs](https://elevenlabs.io) (pick a voice that speaks Tagalog), **or** record yourself on your phone in a quiet room |
+| **Background music** (an MP3) | Mood under the voice | Use music you have the rights to (YouTube Audio Library, royalty-free sites, or a licensed track). Copyrighted songs can get your reel muted or blocked |
+| ~10 GB free disk space | Tools + video frames | |
+
+---
+
+## 🛠️ Step 1: Setup (only once, about 15–30 minutes)
+
+1. Install **Claude Code** and open it in a new, empty folder, for example `my-reels`.
+2. Save **this file** inside that folder as `REEL-KIT.md`. (In Notepad: paste, Save As, set "Save as type" to **All files**, or it becomes `REEL-KIT.md.txt`.)
+3. Copy this prompt into Claude Code and send it:
+
+```
+Set up this computer for making animated story reels.
+
+1. Install Node.js 18+, Python 3.9+, ffmpeg, Git and Google Chrome if they are missing.
+2. Install these Claude skills and their dependencies:
+   - https://github.com/thuann-vn/claude-3d-animated-shorts
+     into ~/.claude/skills/claude-3d-animated-shorts, then run scripts/fetch-assets.sh
+     and npm install inside engine/
+   - https://github.com/artemnovitckii/claude-animation-skills (run its install.sh)
+   - The Remotion skills: npx skills add remotion-dev/skills
+3. Check that everything works by rendering a short test clip.
+Explain each step simply and tell me when it's done.
+```
+
+4. Restart Claude Code so it loads the new skills. Type `/` and you should see `/claude-3d-animated-shorts` in the list.
+
+> 💡 If Claude asks for permission to install something, read it and click Allow. It is installing the tools listed above.
+
+---
+
+## 🎬 Step 2: Make a reel (the ONE prompt)
+
+Pick a story from the **Story Bank** below, then send this (change only the 3 lines):
+
+```
+Read REEL-KIT.md in this folder and follow it exactly.
+
+STORY: #N3              (a number from the Story Bank, or paste your own story)
+MUSIC: music/bg.mp3     (the path to your background music)
+OUTRO TAGLINE:          (optional; leave blank and Claude writes one)
+```
+
+## 🎙️ Step 3: Record the voice
+
+Claude gives you a file called `script.md`. Find the part called **Clean VO**.
+
+- **ElevenLabs:** paste the Clean VO, generate, download the MP3.
+- **Your own voice:** read the Clean VO slowly and clearly, with feeling. Save it as an MP3.
+
+Drag the file into the chat and say: **"Here's the VO."**
+
+## ⏳ Step 4: Wait, check, post
+
+Claude builds the scenes, checks them, renders the video and mixes the audio. This can take a few hours, so leave the computer on and plugged in.
+
+When it's done you get the video, the thumbnail and the caption post. Watch it once, then post it! 🎉
+
+**Next reel?** Just send: `Kit: story #7`
+
+---
+
+## ❓ Quick fixes
+
+| Problem | Send this to Claude |
+|---|---|
+| Music is too loud | "The music is too loud. Lower it under the voice and re-export." |
+| Captions are off-time | "The captions are early/late around 1:20. Re-sync them to the VO." |
+| A shot looks weird (black frame, character cut off) | "The shot at 0:45 looks wrong. Check it on a contact sheet and fix it." |
+| I want a different look | Change the style: `/low-poly` for retro/nostalgic, `/roblox-story` for blocky and funny |
+| Rendering is too slow | "Render a lower-resolution preview first so I can check it." |
+
+---
+---
+
+# 🤖 PART 2: Instructions for Claude
+*(You don't need to read this part. Claude follows it.)*
+
+## Rules for every reel
+
+### Script
+- **Language:** Tagalog (natural and conversational, not deep or formal).
+- **Length:** the VO runs **3:00 to 4:00 min** (about 420–560 words).
+- End with a **twist + lesson**, then the **outro tagline**.
+- Act as the **director** of the story.
+- Write `reels/<slug>/script.md` with **3 parts**:
+  1. **Script with VO**: scenes, shots, mood and SFX cues next to the VO lines
+  2. **Clean VO**: plain narrator text only. No times, names or cues; ready to paste into ElevenLabs
+  3. **Short Story Script**: the story as prose
+- One narrator voice; fold dialogue in with short attributions ("sabi ni Nanay...").
+- **Then STOP and wait for the user's VO file.** Never build scenes before the real voice exists.
+
+### Video
+- Vertical **9:16, 1080×1920, 30 fps, MP4**.
+- **Style:** `/claude-3d-animated-shorts` unless the user names another. Add insert shots from other installed skills only where they fit (`/graph` for money or savings, `/map-route` for journeys, `/dan-koe` or `/minimalistic-graphics` for a reflective ending).
+- Build the scenes in **three.js** and assemble in **Remotion** (captions, audio, export).
+- **No shaking, no lag, no glitching:** smooth eased camera moves only, no random shake, no frame drops, no objects popping in or out.
+- **Captions:** burned in, **Poppins or Arial**, **sentence case (never ALL CAPS)**, 1–3 words at a time, timed word by word to the real VO, in the lower third and clear of faces.
+
+### Audio
+- **The voice-over is always the loudest thing.**
+- **Background music:** the file the user gave, kept soft.
+- **SFX** that fit the scene (door, rain, footsteps, phone buzz, jeepney, rooster, crowd), also under the voice.
+- **Targets:** VO about **-16 LUFS**; music + SFX about **-30 to -34 LUFS** after sidechain ducking (around 15 dB under the voice).
+
+### Strictly NO
+- No disclaimers, title cards or intro text, such as "A fictional family. Real events." or "Based on true events."
+- No subtitles besides the VO captions, no watermarks, no text overlays.
+- No narration saying the story is fictional or true.
+- **The story starts at frame 0.** Text inside the world (phone screens, signs, letters) is fine.
+
+### Deliverables (in `reels/<slug>/`)
+1. `script.md` (3 parts)
+2. `out/<slug>.mp4`
+3. `out/thumbnail.png`: 1080×1920, the most emotional frame + a short Tagalog hook, no ALL CAPS
+4. **Caption post:** 1 meaningful, inspiring sentence + 3–5 hashtags
+
+## Build steps
+1. **Word timings:** transcribe the VO with Tagalog speech recognition (e.g. faster-whisper, `language tl`) and align it to the script. This is slow on CPU, so start it first and build sets meanwhile.
+2. **Scenes:** sets and a shot list in three.js, following the `/claude-3d-animated-shorts` skill.
+3. **Check before the full render:** make a contact sheet with one frame per shot, then fix:
+   - the camera inside a head, wall or prop (black frames, a huge hair blob)
+   - props blocking a face (a phone over the mouth)
+   - objects popping during moving shots, and swimming shadows
+   - in 9:16 the frame is narrow, so keep characters near the center and pull the camera back for medium shots
+4. **Render** the frames in the background.
+5. **Audio:** build the SFX/ambience from the shot list, loudnorm the VO, and sidechain-duck the music and SFX under it.
+6. **Remotion:** frames + VO + bed + captions → final MP4, plus a thumbnail still.
+7. **Final check:** scan for glitches/pops at cuts, measure loudness, and confirm there is no intro or disclaimer text.
+
+---
+---
+
+# 📚 PART 3: Story Bank
+
+Legend: 😂 Funny · 😢 Sad · 📚 Educational · 💛 Wholesome
+
+## ⭐ Featured stories (by theme)
+
+**N1. Ang Alkansya ni Bunso** (Story sa bunso) 😢💛
+Bunso always asks for "pang-meryenda," and his siblings call him spoiled.
+*Twist:* On Nanay's birthday he breaks a bamboo alkansya full of coins. He saved every peso for her new eyeglasses, because he saw her squinting at the price tags in the palengke.
+*Aral:* Huwag husgahan ang humihingi; baka may binubuong regalo.
+
+**N2. Parol na Papel** (Pasko noon at ngayon) 😢💛
+*Noon:* a small house, a paper parol made by Tatay, everyone together for noodles at Noche Buena.
+*Ngayon:* a big house and LED parols, but everyone is on their phones or abroad.
+*Twist:* The grown son finds the old paper parol and lights it. Lola, who has dementia, suddenly remembers everyone's names and calls them to the table.
+*Aral:* Hindi ang ilaw ang nagpapaliwanag ng Pasko kundi ang mga taong magkakasama.
+
+**N3. "Ano Ba, Ma!"** (Pagsagot sa magulang) 😢📚
+Teen Jomar always talks back: "Ano ba, Ma! Alam ko na 'yan!"
+*Twist:* Twenty years later, his daughter says the exact same words to him. That night he calls his mother to say sorry. She answers: "Matagal na kitang pinatawad, anak. Hinihintay lang kitang tumawag."
+*Aral:* Ang bawat sagot mo sa magulang, babalik sa'yo balang araw.
+
+**N4. Mother's Day Card para kay Papa** (Single parent) 😢💛
+Single dad Ramon learns to braid hair from YouTube, packs baon and sews costumes, all badly. Classmates laugh at his daughter's messy braids.
+*Twist:* At the Mother's Day program, she walks past every mother and gives her card to Papa: "Para sa tatay kong naging nanay din."
+*Aral:* Ang pagiging magulang ay hindi nasusukat sa titulo kundi sa pagmamahal.
+
+**N5. Ang Sobre ng Pulubi** (Story ng pulubi) 😢📚
+Office worker Liza gives ₱20 to Mang Teban at the church steps every morning, half annoyed.
+*Twist:* When she loses her job and has nothing left, he hands her an envelope with her name on it. Inside is every ₱20 she gave him, untouched: "Itinabi ko, baka ikaw naman ang mangailangan."
+*Aral:* Ang kabutihang ibinigay mo, may paraan para bumalik.
+
+**N6. Bayani ng Sanaysay** (Anak na inaasahan ng pamilya) 😢💛
+Panganay Joy works double shifts while the family keeps asking for more. She is quietly ready to give up.
+*Twist:* On a video call, Bunso reads his winning school essay: "Ang Bayani Ko: Si Ate."
+*Aral:* Ang sakripisyo mo, nakikita kahit hindi sinasabi.
+
+**N7. Amoy Isda** (Si Mama, tindera sa palengke) 😢💛
+Nica is ashamed that Mama smells of fish and asks her not to come to graduation.
+*Twist:* Nica graduates cum laude on a "Samahan ng mga Tindera" scholarship. It was funded by Mama and her co-vendors saving ₱5 a day for 4 years. The whole palengke shows up in their aprons.
+*Aral:* Huwag ikahiya ang kamay na nagpaaral sa'yo.
+
+**N8. Ang Pasyente sa Room 12** (Amang nang-iwan) 😢📚
+Tatay left when Kuya was 9. Kuya became the father of the house and later a nurse.
+*Twist:* An old, sick man is admitted to his ward: Tatay. Kuya cares for him without saying who he is, until Tatay reads his name tag. Kuya says: "Hindi kita iniwan, 'Tay. Kasi ayokong maging katulad mo."
+*Aral:* Ang pagpapatawad ay para sa kapayapaan mo, at doon natatapos ang siklo.
+
+## 🇵🇭 50 Filipino Stories with a Twist
+
+**I. Pamilya**
+| # | Title | Tone | Story → Twist |
+|---|---|---|---|
+| 1 | Ang Listahan ni Lolo Ising | 😢📚 | Kuripot Lolo's "utang" notebook → a list of people he secretly paid for; the last entry is his grandson's graduation |
+| 2 | Ang Sikretong Recipe ni Lola | 😂💛 | Relatives fight over the adobo recipe → an empty instant mix sachet: "kayo ang kumakain nang sabay-sabay" |
+| 3 | Ang Huling Text ni Tatay | 😢 | ALL-CAPS "OK -TATAY" texts → his drafts folder is full of unsent "I'M PROUD OF YOU ANAK" |
+| 4 | Ang Remote | 😂😢 | The remote keeps disappearing → Lola (forgetting things) kept it with family photos because it gathered everyone |
+| 5 | Si Ate | 😢💛 | Ate quit college for her siblings → the valedictorian calls Ate on stage in her work uniform |
+| 6 | Busog Pa Ako | 😢📚 | Nanay always "busog pa" → years later Bunso hears himself say it to his own kids |
+| 7 | Ang Pinakamahal na Tsinelas | 😢💛 | "Carlo Rainbow" mismatched slippers → he shares one pair with his sister; the class copies it |
+| 8 | Fruit Salad ni Tito Jun | 😂💛 | The "Fruit Salad of Sadness" → all jobless Tito could afford, but he never missed a reunion |
+| 9 | Ang Bike ni Kuya | 😂💛 | Kuya never lends his bike → he was secretly restoring it as Bunso's birthday gift |
+| 10 | Tito Joke Time | 😂😢 | Corny Tito jokes → at his wake, cancer-ward nurses reveal he told them to sick kids every Saturday |
+
+**II. Paaralan**
+| # | Title | Tone | Story → Twist |
+|---|---|---|---|
+| 11 | Ang Multo sa Room 4-B | 📚💛 | A "ghost" solves blackboard problems → the 60-year-old janitor, who later graduates from ALS |
+| 12 | Walang Pasok | 😂😢📚 | Paolo prays for typhoons → at the evac center, Ella says school was her only full meal |
+| 13 | Baon | 😢💛 | Poor Nico shares baon with the rich kid → Miguel just needed someone to eat with |
+| 14 | Group Project | 😂📚 | "Ghost ng Section C" → night-shift worker with no load to send his finished part |
+| 15 | Spelling Bee | 😂💛 | Both best friends lose on purpose → a kid who came for snacks wins |
+| 16 | Si Ma'am Terror | 😢📚 | The strictest teacher → secretly paid students' exam fees for 25 years |
+| 17 | Kodigo | 😂📚 | The ultimate cheat sheet left at home → making it made him memorize everything |
+| 18 | Perfect Attendance | 😢💛 | "Just for showing up" → Lito walks 5 km and crosses a river daily; Tatay cries |
+
+**III. OFW**
+| # | Title | Tone | Story → Twist |
+|---|---|---|---|
+| 19 | Lag | 😢 | Choppy calls from OFW Mama → she was in the hospital, hiding the IV |
+| 20 | Balikbayan Box | 😂😢 | The box holds every wish from calls → including dog food for Bantay, who already died |
+| 21 | Satellite Call | 😂💛 | Laggy seaman Papa's call → he was calling from the tricycle outside |
+| 22 | Tinapay sa Riyadh | 😢📚 | Rich-looking FB photos → his one rest day; the rest is bread and water |
+| 23 | Ang Kwarto ni Ate Nurse | 😢 | "Kwarto ni Ate" in the new house → she comes home at 52, never having slept in it |
+| 24 | Google Translate ni Lola | 😂💛 | Funny mistranslations → the grandkids secretly learned Tagalog for her |
+
+**IV. Barangay**
+| # | Title | Tone | Story → Twist |
+|---|---|---|---|
+| 25 | Si Kulas, ang Tandang | 😂😢 | The hated 2 AM rooster → his crowing saves the street from a fire |
+| 26 | Bayad Po | 😂📚 | The jeep "courtroom" over ₱5 change → it was in Jun's other hand |
+| 27 | Marites Network | 😂📚 | "Lotto winner" Aling Nena → actually broke; the gossips organize a fundraiser |
+| 28 | Zumba vs Basketball | 😂💛 | A turf war over the court → a brownout births "Zumbasketball" |
+| 29 | Utang sa Fiesta | 😂📚 | Borrowing for a grand handaan → every neighbor is at the same 5-6 lender |
+| 30 | Ang Sorbetero | 😢📚 | The grammar-correcting sorbetero → a former English teacher with no pension |
+| 31 | Bayanihan, Maling Lote | 😂📚 | A proud bayanihan → the house lands on the kapitan's lot |
+| 32 | Brownout | 💛📚 | A 3-day brownout → neighbors finally connect; a kid asks for another |
+
+**V. Pag-ibig at Pagkakaibigan**
+| # | Title | Tone | Story → Twist |
+|---|---|---|---|
+| 33 | Monthsary sa Halagang ₱50 | 😂💛 | ₱50 student dates → rich years later, they still choose fishball |
+| 34 | Love Letter sa Jeep | 😂 | "Ikaw na laging naka-pink" → for the driver's daughter |
+| 35 | Ang Payong | 💛 | Strangers share an umbrella → years later both bring it to the same wedding table |
+| 36 | Libre Mo Naman | 😂😢 | "Kiko Libre" → leaves envelopes paying back every peso |
+| 37 | Text Clan | 😂😢 | A 2000s text clan reunion → only 4 of 12 come; "Kita-kits tayo balang araw" |
+| 38 | Ex sa Kasal | 😂 | Dreading his ex at the wedding → she's the bride |
+| 39 | Ang Huling Laro | 😢 | Childhood best friends part → a buried lid: "Ikaw pa rin taya" |
+| 40 | Seatmate | 😂💛 | Desk-line rivals → they cry at graduation and become lifelong friends |
+
+**VI. Kultura**
+| # | Title | Tone | Story → Twist |
+|---|---|---|---|
+| 41 | Pamahiin sa Board Exam | 😂📚 | Every pamahiin → she fails; she passes with one ritual: studying |
+| 42 | Aswang sa Probinsya | 😂 | A white-faced figure at midnight → Lola in a face mask, sneaking lechon |
+| 43 | Tabo | 😂 | The tabo flagged at the airport → American neighbors buy five |
+| 44 | Ang Nawawalang Santo Niño | 😂💛 | The missing Santo Niño → Bunso's show-and-tell in a Spider-Man suit |
+| 45 | Noche Buena Countdown | 😂😢 | Menu fights → noodles in the hospital, Nanay's favorite Noche Buena |
+| 46 | Mano Po | 💛📚 | A vlogger mocks "mano po" → OFWs' comments make him run to Lola |
+
+**VII. Buhay at Aral**
+| # | Title | Tone | Story → Twist |
+|---|---|---|---|
+| 47 | Ang Taxi Driver na Engineer | 😢📚 | A "slow" chatty driver → the engineer who built that Skyway |
+| 48 | Ang Unang Sweldo | 😢💛 | The first salary for a phone → new shoes for Tatay, worn only on Sundays |
+| 49 | Tindera ng Kakanin | 📚💛 | An "outdated" kakanin vendor → put 4 kids through college; a business lesson |
+| 50 | Ang Lumang Radyo | 😢 | Lolo's static radio → a cassette of Lola singing "Dahil Sa Iyo" |
+
+## 🏆 Best picks to start with
+- **Tearjerkers:** N3, N5, N7, N8, #1, #3, #19, #23, #39, #48, #50
+- **Funny with heart:** #8, #10, #20, #21, #44, #45
+- **Lesson-heavy:** N6, #11, #16, #29, #30, #47, #49
+
+## 💡 More niche ideas (shorter AI/tech reels)
+- **AI tools that save time:** "This free AI can replace hours of work," "5 AI tools everyone should know"
+- **AI vs Human:** "Can AI beat a professional designer?", "Can AI solve this impossible puzzle?"
+- **Hidden AI features:** "99% of people don't know ChatGPT can do this"
+- **Future tech:** AI robots, self-driving cars, AI healthcare, humanoid robots
+- **AI scams and safety:** spotting AI voices, deepfake awareness, privacy tips
+- **AI for side income:** freelancer tools (never promise "guaranteed income")
+- **Good styles for these:** `/stick-figure`, `/zach-d-films`, `/graph`, `/breakdown`
+
+---
+
+## 🙏 Credits and licenses
+- **claude-3d-animated-shorts** by thuann-vn (MIT), based on mromidev/claude-animated-shorts (MIT)
+- **claude-animation-skills** (`/stick-figure`, `/zach-d-films`, `/low-poly`, `/graph`, `/map-route` and more) by Artem Novitckii (MIT)
+- **Remotion** is free for individuals and small teams; bigger companies need a company license (see remotion.dev/license)
+- Story ideas: free to use for your own reels. Please write your own script; don't copy someone else's video.
+- **Music and voices:** use only tracks and voices you have the right to use.
+</script>
+<script type="text/plain" id="md-tl">
+# 🎬 Filipino Story Reels Kit (Tagalog)
+### Gumawa ng 3–4 minutong animated na Tagalog story reel gamit si Claude, sa isang prompt lang
+
+Ikaw ang pipili ng kwento, si Claude ang gagawa ng script, ikaw ang magre-record ng boses, at si Claude ang mag-a-animate ng lahat: 3D characters, captions, sound effects at music.
+Hindi mo kailangang marunong mag-edit ng video.
+
+---
+
+## 📦 Ano ang makukuha mo sa bawat reel
+
+- 📝 **Script** na may 3 bahagi: script ng direktor, malinis na voice-over na handang kopyahin, at ang maikling kwento
+- 🎥 **Vertical na video** (9:16, 1080×1920) na may 3D cartoon characters, captions na sabay sa bawat salita, sound effects at mahinang background music
+- 🖼️ **Thumbnail**
+- ✍️ **Caption para sa post mo**: isang makabuluhan at nakaka-inspire na pangungusap, kasama ang hashtags
+
+---
+
+## ✅ Mga kailangan mo (isang beses lang)
+
+| Kailangan | Bakit | Paalala |
+|---|---|---|
+| Computer (Windows, Mac o Linux) | Sa computer mo mismo ire-render ni Claude ang video | Mas mabilis kung may gaming GPU pero hindi required. Sa karaniwang laptop, ilang oras ang isang reel |
+| **Claude Code** (desktop app o terminal) + bayad na Claude plan | Si Claude ang gagawa ng lahat | [claude.com/claude-code](https://claude.com/claude-code) |
+| **Boses para sa narration** | Kailangan ng narrator ang kwento | Gamitin ang [ElevenLabs](https://elevenlabs.io) (pumili ng boses na nagta-Tagalog), **o** i-record ang sarili mong boses sa phone sa tahimik na kwarto |
+| **Background music** (MP3) | Pampa-mood sa ilalim ng boses | Gumamit lang ng music na may karapatan kang gamitin (YouTube Audio Library, royalty-free sites, o lisensyadong track). Puwedeng ma-mute o ma-block ang reel kapag copyrighted ang kanta |
+| Mga 10 GB na bakanteng space | Para sa tools at video frames | |
+
+---
+
+## 🛠️ Step 1: Setup (isang beses lang, mga 15–30 minuto)
+
+1. I-install ang **Claude Code** at buksan ito sa bago at walang lamang folder, halimbawa `my-reels`.
+2. I-save ang **file na ito** sa folder na iyon bilang `REEL-KIT.md`. (Sa Notepad: i-paste, Save As, at gawing **All files** ang "Save as type", kung hindi ay magiging `REEL-KIT.md.txt` ito.)
+3. Kopyahin ang prompt na ito, i-paste sa Claude Code at i-send:
+
+```
+I-set up ang computer na ito para sa paggawa ng animated story reels.
+
+1. I-install ang Node.js 18+, Python 3.9+, ffmpeg, Git at Google Chrome kung wala pa.
+2. I-install ang mga Claude skill na ito at ang mga kailangan nila:
+   - https://github.com/thuann-vn/claude-3d-animated-shorts
+     sa ~/.claude/skills/claude-3d-animated-shorts, tapos patakbuhin ang scripts/fetch-assets.sh
+     at npm install sa loob ng engine/
+   - https://github.com/artemnovitckii/claude-animation-skills (patakbuhin ang install.sh nito)
+   - Ang Remotion skills: npx skills add remotion-dev/skills
+3. I-check kung gumagana ang lahat sa pag-render ng maikling test clip.
+Ipaliwanag ang bawat step nang simple at sabihan mo ako kapag tapos na.
+```
+
+4. I-restart ang Claude Code para ma-load ang mga bagong skill. I-type ang `/` at dapat makita mo ang `/claude-3d-animated-shorts` sa listahan.
+
+> 💡 Kapag humingi si Claude ng permission para mag-install, basahin muna at i-click ang Allow. Ini-install lang niya ang mga tools na nakalista sa itaas.
+
+---
+
+## 🎬 Step 2: Gumawa ng reel (ang ISANG prompt)
+
+Pumili ng kwento sa **Story Bank** sa ibaba, tapos i-send ito (palitan lang ang 3 linya):
+
+```
+Basahin ang REEL-KIT.md sa folder na ito at sundin ito nang eksakto.
+
+STORY: #N3              (numero mula sa Story Bank, o i-paste ang sarili mong kwento)
+MUSIC: music/bg.mp3     (ang lokasyon ng background music mo)
+OUTRO TAGLINE:          (optional; iwanang blangko at si Claude ang gagawa)
+```
+
+## 🎙️ Step 3: I-record ang boses
+
+Bibigyan ka ni Claude ng file na `script.md`. Hanapin ang bahaging **Clean VO**.
+
+- **ElevenLabs:** i-paste ang Clean VO, i-generate, at i-download ang MP3.
+- **Sariling boses:** basahin ang Clean VO nang dahan-dahan, malinaw at may damdamin. I-save bilang MP3.
+
+I-drag ang file sa chat at sabihing: **"Heto na ang VO."**
+
+## ⏳ Step 4: Maghintay, i-check, i-post
+
+Gagawin ni Claude ang mga eksena, iche-check ang bawat shot, ire-render ang video at ihahalo ang audio. Puwedeng umabot ito ng ilang oras, kaya iwanang bukas at naka-charge ang computer.
+
+Pagkatapos, makukuha mo ang video, thumbnail at caption post. Panoorin mo muna, tapos i-post na! 🎉
+
+**Susunod na reel?** I-send lang: `Kit: story #7`
+
+---
+
+## ❓ Mabilisang ayos
+
+| Problema | I-send ito kay Claude |
+|---|---|
+| Masyadong malakas ang music | "Masyadong malakas ang music. Hinaan mo sa ilalim ng boses at i-export ulit." |
+| Hindi sabay ang captions | "Nauuna/nahuhuli ang captions sa bandang 1:20. I-sync ulit sa VO." |
+| May pangit na shot (itim na frame, putol ang character) | "May mali sa shot sa 0:45. I-check sa contact sheet at ayusin." |
+| Gusto ko ng ibang itsura | Palitan ang style: `/low-poly` para sa retro o nostalgic, `/roblox-story` para sa blocky at nakakatawa |
+| Masyadong mabagal ang pag-render | "Mag-render ka muna ng low-resolution na preview para ma-check ko." |
+
+---
+---
+
+# 🤖 PART 2: Instructions para kay Claude
+*(Hindi mo na kailangang basahin ito. Si Claude ang susunod dito. Naka-English ito para eksakto ang mga technical na detalye.)*
+
+## Rules for every reel
+
+### Script
+- **Language:** Tagalog (natural and conversational, not deep or formal).
+- **Length:** the VO runs **3:00 to 4:00 min** (about 420–560 words).
+- End with a **twist + lesson**, then the **outro tagline**.
+- Act as the **director** of the story.
+- Write `reels/<slug>/script.md` with **3 parts**:
+  1. **Script with VO**: scenes, shots, mood and SFX cues next to the VO lines
+  2. **Clean VO**: plain narrator text only. No times, names or cues; ready to paste into ElevenLabs
+  3. **Short Story Script**: the story as prose
+- One narrator voice; fold dialogue in with short attributions ("sabi ni Nanay...").
+- **Then STOP and wait for the user's VO file.** Never build scenes before the real voice exists.
+- Talk to the user in Tagalog (this is the Tagalog kit).
+
+### Video
+- Vertical **9:16, 1080×1920, 30 fps, MP4**.
+- **Style:** `/claude-3d-animated-shorts` unless the user names another. Add insert shots from other installed skills only where they fit (`/graph` for money or savings, `/map-route` for journeys, `/dan-koe` or `/minimalistic-graphics` for a reflective ending).
+- Build the scenes in **three.js** and assemble in **Remotion** (captions, audio, export).
+- **No shaking, no lag, no glitching:** smooth eased camera moves only, no random shake, no frame drops, no objects popping in or out.
+- **Captions:** burned in, **Poppins or Arial**, **sentence case (never ALL CAPS)**, 1–3 words at a time, timed word by word to the real VO, in the lower third and clear of faces.
+
+### Audio
+- **The voice-over is always the loudest thing.**
+- **Background music:** the file the user gave, kept soft.
+- **SFX** that fit the scene (door, rain, footsteps, phone buzz, jeepney, rooster, crowd), also under the voice.
+- **Targets:** VO about **-16 LUFS**; music + SFX about **-30 to -34 LUFS** after sidechain ducking (around 15 dB under the voice).
+
+### Strictly NO
+- No disclaimers, title cards or intro text, such as "A fictional family. Real events." or "Based on true events."
+- No subtitles besides the VO captions, no watermarks, no text overlays.
+- No narration saying the story is fictional or true.
+- **The story starts at frame 0.** Text inside the world (phone screens, signs, letters) is fine.
+
+### Deliverables (in `reels/<slug>/`)
+1. `script.md` (3 parts)
+2. `out/<slug>.mp4`
+3. `out/thumbnail.png`: 1080×1920, the most emotional frame + a short Tagalog hook, no ALL CAPS
+4. **Caption post:** 1 meaningful, inspiring sentence + 3–5 hashtags
+
+## Build steps
+1. **Word timings:** transcribe the VO with Tagalog speech recognition (e.g. faster-whisper, `language tl`) and align it to the script. This is slow on CPU, so start it first and build sets meanwhile.
+2. **Scenes:** sets and a shot list in three.js, following the `/claude-3d-animated-shorts` skill.
+3. **Check before the full render:** make a contact sheet with one frame per shot, then fix:
+   - the camera inside a head, wall or prop (black frames, a huge hair blob)
+   - props blocking a face (a phone over the mouth)
+   - objects popping during moving shots, and swimming shadows
+   - in 9:16 the frame is narrow, so keep characters near the center and pull the camera back for medium shots
+4. **Render** the frames in the background.
+5. **Audio:** build the SFX/ambience from the shot list, loudnorm the VO, and sidechain-duck the music and SFX under it.
+6. **Remotion:** frames + VO + bed + captions → final MP4, plus a thumbnail still.
+7. **Final check:** scan for glitches/pops at cuts, measure loudness, and confirm there is no intro or disclaimer text.
+
+---
+---
+
+# 📚 PART 3: Story Bank
+
+Legend: 😂 Nakakatawa · 😢 Malungkot · 📚 May aral · 💛 Nakakataba ng puso
+
+## ⭐ Mga tampok na kwento (ayon sa tema)
+
+**N1. Ang Alkansya ni Bunso** (Story sa bunso) 😢💛
+Laging humihingi si Bunso ng "pang-meryenda," kaya tinatawag siyang spoiled ng mga kapatid niya.
+*Twist:* Sa birthday ni Nanay, binasag niya ang alkansyang kawayan na puno ng barya. Inipon niya ang bawat piso para sa bagong salamin ni Nanay, dahil nakita niyang naniningkit ito sa pagbasa ng presyo sa palengke.
+*Aral:* Huwag husgahan ang humihingi; baka may binubuong regalo.
+
+**N2. Parol na Papel** (Pasko noon at ngayon) 😢💛
+*Noon:* maliit na bahay, parol na papel na gawa ni Tatay, sabay-sabay na kumakain ng pansit sa Noche Buena.
+*Ngayon:* malaking bahay at LED na parol, pero lahat nakatutok sa phone o nasa abroad.
+*Twist:* Nakita ng anak na binata ang lumang parol na papel at sinindihan ito. Si Lola, na may dementia, biglang naalala ang pangalan ng lahat at tinawag silang lahat sa hapag.
+*Aral:* Hindi ang ilaw ang nagpapaliwanag ng Pasko kundi ang mga taong magkakasama.
+
+**N3. "Ano Ba, Ma!"** (Pagsagot sa magulang) 😢📚
+Laging sumasagot ang teenager na si Jomar: "Ano ba, Ma! Alam ko na 'yan!"
+*Twist:* Makalipas ang dalawampung taon, ang anak niyang babae ang nagsabi sa kanya ng parehong mga salita. Nang gabing iyon, tinawagan niya ang nanay niya para humingi ng tawad. Sagot nito: "Matagal na kitang pinatawad, anak. Hinihintay lang kitang tumawag."
+*Aral:* Ang bawat sagot mo sa magulang, babalik sa'yo balang araw.
+
+**N4. Mother's Day Card para kay Papa** (Single parent) 😢💛
+Nag-aral ang single dad na si Ramon na magtirintas ng buhok sa YouTube, mag-empake ng baon at manahi ng costume, pero palpak lahat. Pinagtatawanan ng mga kaklase ang magulong tirintas ng anak niya.
+*Twist:* Sa Mother's Day program, nilagpasan ng anak niya ang lahat ng nanay at ibinigay ang card kay Papa: "Para sa tatay kong naging nanay din."
+*Aral:* Ang pagiging magulang ay hindi nasusukat sa titulo kundi sa pagmamahal.
+
+**N5. Ang Sobre ng Pulubi** (Story ng pulubi) 😢📚
+Tuwing umaga, nagbibigay ang office worker na si Liza ng ₱20 kay Mang Teban sa hagdan ng simbahan, kahit medyo naiinis.
+*Twist:* Nang mawalan siya ng trabaho at wala nang natira, inabutan siya ni Mang Teban ng sobreng may pangalan niya. Nasa loob ang bawat ₱20 na ibinigay niya, buo pa: "Itinabi ko, baka ikaw naman ang mangailangan."
+*Aral:* Ang kabutihang ibinigay mo, may paraan para bumalik.
+
+**N6. Bayani ng Sanaysay** (Anak na inaasahan ng pamilya) 😢💛
+Doble ang shift ng panganay na si Joy habang patuloy na humihingi pa ang pamilya. Tahimik na siyang handang sumuko.
+*Twist:* Sa isang video call, binasa ni Bunso ang nanalo niyang sanaysay sa school: "Ang Bayani Ko: Si Ate."
+*Aral:* Ang sakripisyo mo, nakikita kahit hindi sinasabi.
+
+**N7. Amoy Isda** (Si Mama, tindera sa palengke) 😢💛
+Nahihiya si Nica dahil amoy isda si Mama, kaya pinakiusapan niya itong huwag nang pumunta sa graduation.
+*Twist:* Nagtapos si Nica nang cum laude sa scholarship ng "Samahan ng mga Tindera." Pinondohan pala ito ni Mama at ng mga kapwa niya tindera na nag-iipon ng ₱5 araw-araw sa loob ng 4 na taon. Dumating ang buong palengke, suot ang kanilang mga apron.
+*Aral:* Huwag ikahiya ang kamay na nagpaaral sa'yo.
+
+**N8. Ang Pasyente sa Room 12** (Amang nang-iwan) 😢📚
+Umalis si Tatay noong 9 na taon si Kuya. Si Kuya ang naging ama ng bahay, at kalaunan ay naging nurse.
+*Twist:* May matandang maysakit na na-admit sa ward niya: si Tatay. Inalagaan siya ni Kuya nang hindi nagpapakilala, hanggang sa mabasa ni Tatay ang name tag niya. Sabi ni Kuya: "Hindi kita iniwan, 'Tay. Kasi ayokong maging katulad mo."
+*Aral:* Ang pagpapatawad ay para sa kapayapaan mo, at doon natatapos ang siklo.
+
+## 🇵🇭 50 Kwentong Pilipino na may Twist
+
+**I. Pamilya**
+| # | Pamagat | Tono | Kwento → Twist |
+|---|---|---|---|
+| 1 | Ang Listahan ni Lolo Ising | 😢📚 | Ang "listahan ng utang" ni Lolong kuripot → listahan pala ng mga taong lihim niyang tinulungan; ang huli ay ang graduation ng apo niya |
+| 2 | Ang Sikretong Recipe ni Lola | 😂💛 | Pinag-aagawan ang recipe ng adobo → walang lamang sachet ng instant mix: "kayo ang kumakain nang sabay-sabay" |
+| 3 | Ang Huling Text ni Tatay | 😢 | Puro ALL CAPS na "OK -TATAY" → puno ang drafts niya ng hindi naipadalang "I'M PROUD OF YOU ANAK" |
+| 4 | Ang Remote | 😂😢 | Laging nawawala ang remote → itinago ni Lola (na nakakalimot na) kasama ng family photos, dahil ito ang nagpapasama-sama sa lahat |
+| 5 | Si Ate | 😢💛 | Tumigil si Ate sa college para sa mga kapatid → tinawag siya ng valedictorian sa entablado, suot ang uniporme sa trabaho |
+| 6 | Busog Pa Ako | 😢📚 | Laging "busog pa" si Nanay → makalipas ang mga taon, narinig ni Bunso ang sarili na sinasabi ito sa mga anak niya |
+| 7 | Ang Pinakamahal na Tsinelas | 😢💛 | "Carlo Rainbow" dahil magkaiba ang tsinelas → hati sila ng kapatid niya sa iisang pares; ginaya ng buong klase |
+| 8 | Fruit Salad ni Tito Jun | 😂💛 | Ang "Fruit Salad of Sadness" → iyon lang ang kaya ng walang trabahong Tito, pero hindi siya lumiban sa reunion |
+| 9 | Ang Bike ni Kuya | 😂💛 | Ayaw ipahiram ni Kuya ang bike → lihim pala niyang inaayos bilang regalo kay Bunso |
+| 10 | Tito Joke Time | 😂😢 | Mga corny na joke ni Tito → sa burol niya, ibinunyag ng mga nurse na ikinukwento niya ito sa mga batang may cancer tuwing Sabado |
+
+**II. Paaralan**
+| # | Pamagat | Tono | Kwento → Twist |
+|---|---|---|---|
+| 11 | Ang Multo sa Room 4-B | 📚💛 | May "multo" na sumasagot sa pisara → ang 60-anyos na janitor, na kalaunan ay nagtapos sa ALS |
+| 12 | Walang Pasok | 😂😢📚 | Nagdarasal si Paolo ng bagyo → sa evacuation center, sinabi ni Ella na sa school lang siya nakakakain nang busog |
+| 13 | Baon | 😢💛 | Hinahatian ni Nico ng baon ang mayamang kaklase → kasabay kumain lang pala ang kailangan ni Miguel |
+| 14 | Group Project | 😂📚 | "Ghost ng Section C" → night-shift worker na walang load para ipadala ang tapos na niyang parte |
+| 15 | Spelling Bee | 😂💛 | Sinadya ng magkaibigan na matalo → nanalo ang batang sumali lang para sa snacks |
+| 16 | Si Ma'am Terror | 😢📚 | Pinakamahigpit na teacher → lihim palang nagbabayad ng exam fee ng mga estudyante sa loob ng 25 taon |
+| 17 | Kodigo | 😂📚 | Naiwan sa bahay ang pinakamagandang kodigo → kabisado na niya lahat dahil sa paggawa nito |
+| 18 | Perfect Attendance | 😢💛 | "Award lang sa pagpasok" → naglalakad si Lito ng 5 km at tumatawid ng ilog araw-araw; umiyak si Tatay |
+
+**III. OFW**
+| # | Pamagat | Tono | Kwento → Twist |
+|---|---|---|---|
+| 19 | Lag | 😢 | Laging putol-putol ang tawag ni Mamang OFW → nasa ospital pala siya, itinatago ang dextrose |
+| 20 | Balikbayan Box | 😂😢 | Laman ng box ang bawat hiling sa tawag → kasama ang dog food ni Bantay, na patay na pala |
+| 21 | Satellite Call | 😂💛 | Laggy na tawag ni Papang seaman → nasa tricycle lang pala siya sa labas |
+| 22 | Tinapay sa Riyadh | 😢📚 | Mukhang mayaman sa FB photos → iyon lang ang isang day-off niya; ang iba, tinapay at tubig |
+| 23 | Ang Kwarto ni Ate Nurse | 😢 | "Kwarto ni Ate" sa bagong bahay → umuwi siya sa edad na 52, hindi pa nakakatulog doon kahit minsan |
+| 24 | Google Translate ni Lola | 😂💛 | Nakakatawang mali-maling translation → lihim palang nag-aral ng Tagalog ang mga apo para sa kanya |
+
+**IV. Barangay**
+| # | Pamagat | Tono | Kwento → Twist |
+|---|---|---|---|
+| 25 | Si Kulas, ang Tandang | 😂😢 | Kinaiinisang tandang na tumitilaok nang 2 AM → iniligtas ng tilaok niya ang kalye sa sunog |
+| 26 | Bayad Po | 😂📚 | Naging "korte" ang jeep dahil sa ₱5 na sukli → nasa kabilang kamay lang pala ni Jun |
+| 27 | Marites Network | 😂📚 | Si Aling Nena raw ay "nanalo sa lotto" → walang-wala pala; ang mga marites ang nag-organisa ng fundraiser |
+| 28 | Zumba vs Basketball | 😂💛 | Agawan sa court → dahil sa brownout, nabuo ang "Zumbasketball" |
+| 29 | Utang sa Fiesta | 😂📚 | Nangutang para sa engrandeng handaan → nandoon din ang lahat ng kapitbahay sa iisang 5-6 |
+| 30 | Ang Sorbetero | 😢📚 | Sorbeterong laging nagtatama ng grammar → dating English teacher na walang pension |
+| 31 | Bayanihan, Maling Lote | 😂📚 | Masayang bayanihan → sa lote ni Kapitan napunta ang bahay |
+| 32 | Brownout | 💛📚 | Tatlong araw na brownout → nagkakilala ang magkakapitbahay; humiling pa ng isa ang isang bata |
+
+**V. Pag-ibig at Pagkakaibigan**
+| # | Pamagat | Tono | Kwento → Twist |
+|---|---|---|---|
+| 33 | Monthsary sa Halagang ₱50 | 😂💛 | ₱50 na date noong estudyante → mayaman na sila pero fishball pa rin ang pinipili |
+| 34 | Love Letter sa Jeep | 😂 | "Ikaw na laging naka-pink" → para pala sa anak ng driver |
+| 35 | Ang Payong | 💛 | Nagkasukob ang dalawang estranghero → makalipas ang mga taon, pareho nilang dala ang payong sa iisang mesa sa kasal |
+| 36 | Libre Mo Naman | 😂😢 | Si "Kiko Libre" → nag-iwan ng mga sobreng pambayad sa bawat piso |
+| 37 | Text Clan | 😂😢 | Reunion ng text clan noong 2000s → 4 lang sa 12 ang dumating; "Kita-kits tayo balang araw" |
+| 38 | Ex sa Kasal | 😂 | Kinakabahang makita ang ex sa kasal → siya pala ang bride |
+| 39 | Ang Huling Laro | 😢 | Naghiwalay ang magkaibigan noong bata → may nakabaong takip: "Ikaw pa rin taya" |
+| 40 | Seatmate | 😂💛 | Magkaaway sa linya ng mesa → umiyak sa graduation at naging matalik na magkaibigan habambuhay |
+
+**VI. Kultura**
+| # | Pamagat | Tono | Kwento → Twist |
+|---|---|---|---|
+| 41 | Pamahiin sa Board Exam | 😂📚 | Sinunod ang lahat ng pamahiin → bumagsak; pumasa sa iisang ritwal: pag-aaral |
+| 42 | Aswang sa Probinsya | 😂 | Puting mukha sa hatinggabi → si Lola na naka-face mask, palihim na kumukuha ng lechon |
+| 43 | Tabo | 😂 | Na-flag ang tabo sa airport → bumili ng lima ang mga kapitbahay na Amerikano |
+| 44 | Ang Nawawalang Santo Niño | 😂💛 | Nawawala ang Santo Niño → dinala ni Bunso sa show-and-tell, naka-Spider-Man costume |
+| 45 | Noche Buena Countdown | 😂😢 | Away tungkol sa menu → pansit sa ospital, pinakapaboritong Noche Buena ni Nanay |
+| 46 | Mano Po | 💛📚 | Vlogger na nangungutya sa "mano po" → dahil sa comments ng mga OFW, tumakbo siya kay Lola |
+
+**VII. Buhay at Aral**
+| # | Pamagat | Tono | Kwento → Twist |
+|---|---|---|---|
+| 47 | Ang Taxi Driver na Engineer | 😢📚 | "Mabagal" at madaldal na driver → siya pala ang engineer na gumawa ng Skyway na iyon |
+| 48 | Ang Unang Sweldo | 😢💛 | Unang sweldo para sa phone → bagong sapatos para kay Tatay, isinusuot lang tuwing Linggo |
+| 49 | Tindera ng Kakanin | 📚💛 | "Makalumang" tindera ng kakanin → napagtapos ang 4 na anak; leksyon sa negosyo |
+| 50 | Ang Lumang Radyo | 😢 | Radyong puro static ni Lolo → may cassette sa loob ng pagkanta ni Lola ng "Dahil Sa Iyo" |
+
+## 🏆 Magandang simulan
+- **Nakakaiyak:** N3, N5, N7, N8, #1, #3, #19, #23, #39, #48, #50
+- **Nakakatawa pero may puso:** #8, #10, #20, #21, #44, #45
+- **Maraming aral:** N6, #11, #16, #29, #30, #47, #49
+
+## 💡 Iba pang ideya (mas maikling AI/tech reels)
+- **AI tools na nakakatipid ng oras:** "Kayang palitan ng libreng AI na ito ang ilang oras na trabaho," "5 AI tools na dapat alam ng lahat"
+- **AI vs Tao:** "Kaya bang talunin ng AI ang isang professional designer?", "Kaya bang sagutin ng AI ang imposibleng puzzle na ito?"
+- **Tagong AI features:** "99% ng tao, hindi alam na kaya ito ng ChatGPT"
+- **Teknolohiya sa hinaharap:** AI robots, self-driving cars, AI sa healthcare, humanoid robots
+- **AI scams at kaligtasan:** paano makilala ang AI voice, deepfake awareness, privacy tips
+- **AI para sa dagdag na kita:** tools para sa freelancers (huwag mangako ng "guaranteed income")
+- **Bagay na style para dito:** `/stick-figure`, `/zach-d-films`, `/graph`, `/breakdown`
+
+---
+
+## 🙏 Credits at mga lisensya
+- **claude-3d-animated-shorts** ni thuann-vn (MIT), batay sa mromidev/claude-animated-shorts (MIT)
+- **claude-animation-skills** (`/stick-figure`, `/zach-d-films`, `/low-poly`, `/graph`, `/map-route` at iba pa) ni Artem Novitckii (MIT)
+- **Remotion:** libre para sa mga indibidwal at maliliit na team; kailangan ng company license ang malalaking kumpanya (tingnan ang remotion.dev/license)
+- Mga ideya ng kwento: libreng gamitin sa sarili mong reels. Pakisulat ang sarili mong script; huwag kopyahin ang video ng iba.
+- **Music at boses:** gamitin lang ang mga track at boses na may karapatan kang gamitin.
+</script>
+<script>
+{
+const TL={
+lead:'Gumawa ng 3–4 minutong animated na <b>Tagalog story reel</b> gamit si Claude, sa isang prompt lang. Ikaw ang pipili ng kwento at magre-record ng boses. Si Claude ang gagawa ng script, mag-a-animate ng 3D characters, at maglalagay ng captions, sound effects at music.',
+bKit:'Kopyahin ang REEL-KIT.md file',
+bOne:'Kopyahin ang isang prompt',
+f1:'<span class="who you">Ikaw</span><b>1. Pumili ng kwento</b>Mula sa 58 ideya sa ibaba, o sarili mong kwento',
+f2:'<span class="who">Claude</span><b>2. Gagawa ng script</b>Script ng direktor, malinis na voice-over, maikling kwento',
+f3:'<span class="who you">Ikaw</span><b>3. I-record ang boses</b>Sa ElevenLabs o sa phone mo, tapos i-send ang vo.mp3',
+f4:'<span class="who">Claude</span><b>4. Gagawa ng reel</b>Video, thumbnail at caption para sa post mo',
+n0:'Tutorial video',vidH:'Panoorin ang tutorial',vidP:'1 min 48 s, may Tagalog na boses: ang isang beses na setup, tapos kung paano nagagawa ang reel',n1:'Mga kailangan',n2:'Mga hakbang',n3:'Kasama sa kit',n4:'Mabilisang ayos',n5:'Story bank',n6:'Credits',
+needH:'Mga kailangan mo (isang beses lang)',
+needP:'Hindi mo kailangang marunong mag-edit ng video. Si Claude ang gagawa ng animation, captions at audio sa sarili mong computer.',
+needTip:'Sa karaniwang laptop, ilang oras ang pag-render ng isang reel. Iwanang naka-charge. Mas mabilis kung may gaming GPU, pero hindi ito required.',
+thNeed:'Kailangan',thWhy:'Bakit',
+r1a:'<b>Computer</b> (Windows, Mac o Linux) na may ~10 GB na bakanteng space',r1b:'Sa computer mo mismo ire-render ang video',
+r2a:'<b>Claude Code</b> + bayad na Claude plan',r2b:'Si Claude ang gagawa ng lahat. <a href="https://claude.com/claude-code">claude.com/claude-code</a>',
+r3a:'<b>Boses ng narrator</b>',r3b:'<a href="https://elevenlabs.io">ElevenLabs</a> (pumili ng boses na nagta-Tagalog) o sarili mong boses sa phone',
+r4a:'<b>Background music</b> (MP3)',r4b:'Gumamit ng music na may karapatan kang gamitin: YouTube Audio Library, royalty-free sites, o lisensyadong track. Puwedeng ma-mute ang reel kapag copyrighted ang kanta',
+stepsH:'Apat na hakbang',
+s1h:'Setup, isang beses lang (15–30 minuto)',
+s1a:'<b>I-install ang Claude Code.</b> I-download ito sa <a href="https://claude.com/claude-code">claude.com/claude-code</a> at mag-sign in. Kailangan mo ng bayad na Claude plan (Pro o Max).',
+s1b:'<b>Gumawa ng folder.</b> Gumawa ng bago at walang lamang folder, halimbawa <code>my-reels</code> sa Desktop mo. Buksan ang folder na iyon sa Claude Code (sa desktop app, piliin ang folder kapag nagsimula ka ng bagong session).',
+s1c:'<b>Idagdag ang kit file.</b> Sa itaas ng page na ito, i-click ang <b>Kopyahin ang REEL-KIT.md file</b>. Buksan ang Notepad (sa Mac: TextEdit na naka-plain text), i-paste, at piliin ang Save As. Pangalanan itong <code>REEL-KIT.md</code> at i-save sa loob ng <code>my-reels</code>. Sa Notepad, gawing <b>All files</b> ang "Save as type", kung hindi ay magiging <code>REEL-KIT.md.txt</code> ito.',
+s1d:'<b>I-send ang setup prompt.</b> I-click ang <b>Kopyahin</b> sa box sa ibaba, i-paste sa Claude Code at pindutin ang Enter. Si Claude na ang mag-i-install ng lahat. Kapag nagtanong ito ng "Allow?", basahin muna kung ano ang gagawin at i-allow.',
+copy:'Kopyahin',copy2:'Kopyahin',
+setupPre:`I-set up ang computer na ito para sa paggawa ng animated story reels.
+
+1. I-install ang Node.js 18+, Python 3.9+, ffmpeg, Git at Google Chrome kung wala pa.
+2. I-install ang mga Claude skill na ito at ang mga kailangan nila:
+   - https://github.com/thuann-vn/claude-3d-animated-shorts
+     sa ~/.claude/skills/claude-3d-animated-shorts, tapos patakbuhin ang scripts/fetch-assets.sh
+     at npm install sa loob ng engine/
+   - https://github.com/artemnovitckii/claude-animation-skills (patakbuhin ang install.sh nito)
+   - Ang Remotion skills: npx skills add remotion-dev/skills
+3. I-check kung gumagana ang lahat sa pag-render ng maikling test clip.
+Ipaliwanag ang bawat step nang simple at sabihan mo ako kapag tapos na.`,
+s1e:'<b>I-restart ang Claude Code.</b> Kapag sinabi ni Claude na tapos na, isara at buksan ulit ang Claude Code sa parehong folder. I-type ang <code>/</code>: kapag nakita mo ang <code>/claude-3d-animated-shorts</code> sa listahan, handa ka na sa Step 2.',
+s2h:'I-send ang isang prompt',
+s2p:'Pumunta sa <a href="#stories">story bank</a> at i-click ang <b>Kopyahin ang prompt</b> sa kahit anong kwento: kasama na roon ang kwentong pinili mo. I-paste sa Claude Code at pindutin ang Enter. O kaya, kopyahin ito at palitan ang numero ng kwento:',
+onePre:`Basahin ang REEL-KIT.md sa folder na ito at sundin ito nang eksakto.
+
+STORY: #N3
+MUSIC: music/bg.mp3
+OUTRO TAGLINE:`,
+s2p2:'Isusulat ni Claude ang <code>script.md</code> na may tatlong bahagi, tapos hihintayin niya ang voice file mo.',
+s3h:'I-record ang boses',
+s3p:'Buksan ang <code>script.md</code> at kopyahin ang bahaging <b>Clean VO</b>. I-paste ito sa ElevenLabs, o basahin nang dahan-dahan at may damdamin sa phone mo sa tahimik na kwarto. I-save bilang MP3, i-drag sa chat at sabihing <b>"Heto na ang VO."</b>',
+s4h:'Maghintay, panoorin, i-post',
+s4p:'Gagawin ni Claude ang mga 3D na eksena, iche-check ang bawat shot, ire-render at ihahalo ang audio. Makukuha mo ang video, thumbnail at isang pangungusap na caption post. Sa susunod na reel, i-send lang ang <code>Kit: story #7</code>.',
+rulesH:'Ano ang kasama sa kit',
+rulesP:'Nasa loob ng REEL-KIT.md ang mga patakarang ito, kaya sinusunod ito ni Claude sa bawat reel nang hindi mo na inuulit.',
+ru1:'<h3>Tagalog na script, 3–4 minuto</h3><p>Script ng direktor, malinis na voice-over at ang maikling kwento sa iisang file. Bawat kwento ay may twist, aral at outro tagline sa dulo.</p>',
+ru2:'<h3>3D cartoon na itsura</h3><p>Ang style ng <code>/claude-3d-animated-shorts</code> sa three.js, binuo sa Remotion. Vertical na 1080×1920.</p>',
+ru3:'<h3>Smooth, walang glitch</h3><p>Banayad na galaw ng camera lang: walang pag-alog, lag o biglang pagsulpot. Iche-check muna ang bawat shot sa contact sheet.</p>',
+ru4:'<h3>Malinaw na captions</h3><p>Poppins o Arial, sentence case (hindi all caps), 1–3 salita bawat labas, sabay sa boses mo.</p>',
+ru5:'<h3>Boses ang pinakamalakas</h3><p>Mga 15 dB na mas mahina ang music at sound effects kaysa sa narration, at humihina pa kapag nagsasalita ka.</p>',
+ru6:'<h3>Walang intro text</h3><p>Walang title card, disclaimer o "based on true events". Sa unang frame pa lang, kwento na agad.</p>',
+fixH:'Mabilisang ayos',thProb:'Problema',thSend:'I-send ito kay Claude',
+x1a:'Masyadong malakas ang music',x1b:'"Masyadong malakas ang music. Hinaan mo sa ilalim ng boses at i-export ulit."',
+x2a:'Hindi sabay ang captions',x2b:'"Nahuhuli ang captions sa bandang 1:20. I-sync ulit sa VO."',
+x3a:'May mali sa isang shot',x3b:'"May itim na frame sa shot sa 0:45. I-check sa contact sheet at ayusin."',
+x4a:'Gusto ko ng ibang itsura',x4b:'Idagdag ang <code>STYLE: /low-poly</code> (retro, nostalgic) o <code>STYLE: /roblox-story</code> (blocky, nakakatawa) sa prompt',
+x5a:'Mabagal ang pag-render',x5b:'"Mag-render ka muna ng low-resolution na preview para ma-check ko."',
+sbH:'Story bank',
+sbP:'58 orihinal na ideya ng kwento, bawat isa may twist. Ang "Kopyahin ang prompt" ay magbibigay ng isang prompt na nakalagay na ang kwentong iyon.',
+featH:'Mga tampok, isa sa bawat sikat na tema',
+empty:'Walang tugmang kwento. Subukan ang ibang salita.',
+crH:'Credits at mga lisensya',
+crP:'<b>claude-3d-animated-shorts</b> ni thuann-vn (MIT), batay sa mromidev/claude-animated-shorts (MIT). <b>claude-animation-skills</b> ni Artem Novitckii (MIT). <b>Remotion</b>: libre para sa mga indibidwal at maliliit na team; kailangan ng lisensya ang malalaking kumpanya (remotion.dev/license).',
+fuH:'Tamang paggamit',
+fuP:'Libreng gamitin ang mga ideya ng kwento sa sarili mong reels. Isulat ang sarili mong script sa halip na kopyahin ang video ng iba, at gamitin lang ang music at boses na may karapatan kang gamitin.',
+foot:'Ginawa ni <b>Ruki Clips</b> gamit ang Claude Code',fTag:'Isang prompt. Isang buong animated na Tagalog story reel.',fNavH:'Sa page na ito',fShareH:'Ibahagi',fShare:'Ipadala ang page na ito sa sinumang gustong gumawa ng Filipino story reels. Nandito na ang lahat ng kailangan nila.',fTop:'Bumalik sa itaas ↑'
+};
+const UI={
+ en:{ph:'Search: lola, OFW, palengke…',all:'All',tones:['Sad','Funny','Lesson','Wholesome'],twist:'Twist:',aral:'Aral:',cp:'Copy prompt',th:['#','Title','Tone','Story → twist',''],
+  pr:'Read REEL-KIT.md in this folder and follow it exactly.',okStory:n=>`Prompt for story #${n} copied`,okKit:'REEL-KIT.md copied. Paste it into a new file named REEL-KIT.md',ok:'Copied',fail:'Copy was blocked. Select the text and copy it by hand.'},
+ tl:{ph:'Hanapin: lola, OFW, palengke…',all:'Lahat',tones:['Malungkot','Nakakatawa','May aral','Nakakataba ng puso'],twist:'Twist:',aral:'Aral:',cp:'Kopyahin ang prompt',th:['#','Pamagat','Tono','Kwento → twist',''],
+  pr:'Basahin ang REEL-KIT.md sa folder na ito at sundin ito nang eksakto.',okStory:n=>`Nakopya ang prompt para sa story #${n}`,okKit:'Nakopya ang REEL-KIT.md. I-paste ito sa bagong file na REEL-KIT.md',ok:'Nakopya',fail:'Na-block ang pagkopya. I-select ang text at kopyahin nang mano-mano.'}
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/`(.+?)`/g,'<code>$1</code>');
+const EMO=['😢','😂','📚','💛'],CLS=['t-sad','t-funny','t-lesson','t-warm'];
+const parse=MD=>{
+ const feat=[];const reF=/\*\*(N\d+)\. (.+?)\*\* \((.+?)\) (\S+)\n([\s\S]*?)(?=\n\n)/g;let m;
+ while((m=reF.exec(MD))){const o={id:m[1],title:m[2],theme:m[3],tone:m[4],prem:[],tw:'',ar:''};
+  for(const l of m[5].split('\n')){if(l.startsWith('*Twist:*'))o.tw=l.slice(8).trim();else if(l.startsWith('*Aral:*'))o.ar=l.slice(7).trim();else if(l.trim())o.prem.push(l.trim())}
+  feat.push(o)}
+ const cats=[];let cur=null;
+ for(const l of MD.split('\n')){const c=l.match(/^\*\*([IVX]+)\. (.+)\*\*$/);if(c){cur={name:c[2],rows:[]};cats.push(cur);continue}
+  const r=l.match(/^\| (\d+) \| (.+?) \| (.+?) \| (.+) \|$/);if(r&&cur)cur.rows.push({id:r[1],title:r[2],tone:r[3],story:r[4]})}
+ return{md:MD,feat,cats}};
+const DATA={en:parse(document.getElementById('md-en').textContent.replace(/^\n/,'')),tl:parse(document.getElementById('md-tl').textContent.replace(/^\n/,''))};
+const EN={};for(const el of document.querySelectorAll('[data-t]'))EN[el.dataset.t]=el.innerHTML;
+
+let lang='en',tone=-1;
+const toneIdx=s=>EMO.map((e,i)=>s.includes(e)?i:-1).filter(i=>i>=0);
+const chips=s=>toneIdx(s).map(i=>`<span class="tone ${CLS[i]}">${UI[lang].tones[i]}</span>`).join('');
+const q=document.getElementById('q'),tb=document.getElementById('tones');
+const hit=(o,text)=>{const s=q.value.trim().toLowerCase();return(!s||text.toLowerCase().includes(s))&&(tone<0||toneIdx(o.tone).includes(tone))};
+const drawChips=()=>{tb.innerHTML=[-1,0,1,2,3].map(i=>`<button class="chip" data-tone="${i}" aria-pressed="${i===tone}">${i<0?UI[lang].all:UI[lang].tones[i]}</button>`).join('')};
+const render=()=>{
+ const D=DATA[lang],U=UI[lang];
+ const f=D.feat.filter(o=>hit(o,[o.id,o.title,o.theme,o.prem.join(' '),o.tw,o.ar].join(' ')));
+ document.getElementById('feat').innerHTML=f.map(o=>`<article class="card"><div class="id">${esc(o.id)}</div><h3>${md(o.title)}</h3><div class="theme">${esc(o.theme)} ${chips(o.tone)}</div>${o.prem.map(p=>`<p>${md(p)}</p>`).join('')}<p class="tw"><b>${U.twist}</b> ${md(o.tw)}</p><p class="ar">${U.aral} ${md(o.ar)}</p><button class="btn small" data-story="${esc(o.id)}">${U.cp}</button></article>`).join('');
+ let n=f.length;
+ document.getElementById('cats').innerHTML=D.cats.map(c=>{const rows=c.rows.filter(r=>hit(r,[r.id,r.title,r.story,c.name].join(' ')));n+=rows.length;if(!rows.length)return'';
+  return `<h3 class="cat">${esc(c.name)}</h3><div class="scroll"><table class="stack"><thead><tr>${U.th.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><td class="n">${esc(r.id)}</td><td><b>${md(r.title)}</b></td><td>${chips(r.tone)}</td><td>${md(r.story)}</td><td class="go"><button class="btn small" data-story="${esc(r.id)}">${U.cp}</button></td></tr>`).join('')}</tbody></table></div>`}).join('');
+ document.getElementById('empty').hidden=n>0;
+};
+const setLang=l=>{
+ lang=l==='tl'?'tl':'en';
+ document.documentElement.lang=lang==='tl'?'tl':'en';
+ for(const el of document.querySelectorAll('[data-t]')){const k=el.dataset.t;el.innerHTML=lang==='tl'&&TL[k]!=null?(el.tagName==='PRE'?esc(TL[k]):TL[k]):EN[k]}
+ for(const td of document.querySelectorAll('.stack td[data-l]'))td.removeAttribute('data-l');
+ for(const b of document.querySelectorAll('.lang button'))b.setAttribute('aria-pressed',b.dataset.lang===lang);
+ q.placeholder=UI[lang].ph;
+ const v=document.getElementById('tut');if(v&&v.dataset.lang!==lang){v.dataset.lang=lang;v.poster=`poster-${lang}.jpg`;v.src=`tutorial-${lang}.mp4`;v.load()}
+ drawChips();render();
+ try{localStorage.setItem('reelkit-lang2',lang)}catch(e){}
+};
+q.addEventListener('input',render);
+tb.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;tone=+b.dataset.tone;drawChips();render()});
+
+const toast=document.getElementById('toast');let tt;
+const say=t=>{toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2200)};
+const copy=async(text,label)=>{try{await navigator.clipboard.writeText(text);say(label)}catch(err){say(UI[lang].fail)}};
+document.addEventListener('click',e=>{
+ const L=e.target.closest('[data-lang]');if(L){setLang(L.dataset.lang);return}
+ const U=UI[lang];
+ const s=e.target.closest('[data-story]');if(s){copy(`${U.pr}\n\nSTORY: #${s.dataset.story}\nMUSIC: music/bg.mp3\nOUTRO TAGLINE:`,U.okStory(s.dataset.story));return}
+ const c=e.target.closest('[data-copy]');if(!c)return;const k=c.dataset.copy;
+ if(k==='kit')copy(DATA[lang].md,U.okKit);
+ else copy(document.getElementById(k).textContent,U.ok);
+});
+let start='tl';
+try{start=localStorage.getItem('reelkit-lang2')||'tl'}catch(e){}
+setLang(start);
+}
+</script>
+</body>
+</html>
